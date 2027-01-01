@@ -1,0 +1,24 @@
+<Project Sdk="Hemisphere.Plugin.Sdk/HEMISPHERE_VERSION">
+
+  <!-- Hemisphere.Plugin.Sdk sets up the rest: net10.0 x64, loadable as a plugin, and Hemisphere.API and PolarisStructs to
+       compile against (the game's copies are used at run time). -->
+  <PropertyGroup>
+    <!-- These shown on the Hemisphere Plugins page. You can provide an icon by adding a icon.png in your plugin folder. -->
+    <!-- You can change them here at any time. Build again to see the change in the game. -->
+    <Name>MyHemispherePlugin</Name>
+    <Author>AUTHOR_PLACEHOLDER</Author>
+    <Punchline>PUNCHLINE_PLACEHOLDER</Punchline>
+    <Description>DESCRIPTION_PLACEHOLDER</Description>
+    <Version>PLUGIN_VERSION_PLACEHOLDER</Version>
+<!--#if (hasGameDir) -->
+    <!-- Each build copies the plugin to <this folder>\Polaris\Binaries\Win64\Hemisphere\plugins\MyHemispherePlugin. -->
+    <HemisphereGameDir>GAME_DIR_PLACEHOLDER</HemisphereGameDir>
+<!--#else -->
+    <!-- Set this to your TEKKEN 8 folder (or set a HemisphereGameDir environment variable) and each build copies the
+         plugin to <that folder>\Polaris\Binaries\Win64\Hemisphere\plugins\MyHemispherePlugin.
+    <HemisphereGameDir>C:\Program Files (x86)\Steam\steamapps\common\TEKKEN 8</HemisphereGameDir>
+    -->
+<!--#endif -->
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json.schemastore.org/dotnetcli.host",
+  "symbolInfo": {
+    "pluginAuthor": { "longName": "plugin-author", "shortName": "" },
+    "punchline": { "longName": "punchline", "shortName": "" },
+    "pluginDescription": { "longName": "description", "shortName": "" },
+    "pluginVersion": { "longName": "plugin-version", "shortName": "" },
+    "gameDir": { "longName": "game-dir", "shortName": "g" }
+  }
+}

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Packs Hemisphere.Templates, the dotnet new templates for Hemisphere:
+         dotnet new install Hemisphere.Templates.x.y.z.nupkg
+         dotnet new hemisphere-plugin -n MyPlugin
+       The plugin template's project file names Hemisphere.Plugin.Sdk at this Hemisphere version (HEMISPHERE_VERSION is
+       replaced when packing). Pack it with: dotnet pack -c Release -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The same as the version of Hemisphere.Plugin.Sdk that new plugins use. -->
+    <Version>0.1.0</Version>
+    <Authors>Jordan Addams</Authors>
+    <PackageId>Hemisphere.Templates</PackageId>
+    <Description>dotnet new templates for Hemisphere plugins (TEKKEN 8). Install, then: dotnet new hemisphere-plugin -n MyPlugin</Description>
+    <PackageType>Template</PackageType>
+    <PackageTags>hemisphere;tekken8;plugin;dotnet-new;templates</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);HemisphereTemplatePackageFiles</TargetsForTfmSpecificContentInPackage>
+    <_HemisphereTemplateStage>$(BaseIntermediateOutputPath)template-content\</_HemisphereTemplateStage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <_HemisphereTemplateFile Include="content\**\*" />
+  </ItemGroup>
+
+  <Target Name="HemisphereTemplatePackageFiles">
+    <RemoveDir Directories="$(_HemisphereTemplateStage)" />
+    <Copy SourceFiles="@(_HemisphereTemplateFile)" DestinationFiles="@(_HemisphereTemplateFile->'$(_HemisphereTemplateStage)%(RecursiveDir)%(Filename)%(Extension)')" />
+
+    <!-- Point the plugin template at this version of Hemisphere.Plugin.Sdk. -->
+    <PropertyGroup>
+      <_HemispherePluginProject>$(_HemisphereTemplateStage)HemispherePlugin\MyHemispherePlugin.csproj</_HemispherePluginProject>
+      <_HemispherePluginProjectText>$([System.IO.File]::ReadAllText('$(_HemispherePluginProject)').Replace('HEMISPHERE_VERSION', '$(Version)'))</_HemispherePluginProjectText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_HemispherePluginProject)" Lines="$(_HemispherePluginProjectText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+
+    <ItemGroup>
+      <_HemisphereStagedFile Include="$(_HemisphereTemplateStage)**\*" />
+      <TfmSpecificPackageFile Include="@(_HemisphereStagedFile)" PackagePath="content\" />
+    </ItemGroup>
+  </Target>
+
+</Project>

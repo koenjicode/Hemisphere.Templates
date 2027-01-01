@@ -1,0 +1,194 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Hemisphere",
+  "classifications": [
+    "Hemisphere",
+    "TEKKEN 8",
+    "Plugin"
+  ],
+  "identity": "Hemisphere.Templates.Plugin",
+  "groupIdentity": "Hemisphere.Plugin",
+  "name": "Hemisphere Plugin Template",
+  "shortName": "hemisphere-plugin",
+  "description": "A Hemisphere sample plugin for TEKKEN 8.",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "MyHemispherePlugin",
+  "preferNameDirectory": true,
+  "symbols": {
+    "pluginAuthor": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "",
+      "displayName": "Author",
+      "description": "Who made the plugin."
+    },
+    "punchline": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "",
+      "displayName": "Punchline",
+      "description": "Short line about the plugin."
+    },
+    "pluginDescription": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "",
+      "displayName": "Description",
+      "description": "What the plugin does."
+    },
+    "pluginVersion": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "1.0.0",
+      "replaces": "PLUGIN_VERSION_PLACEHOLDER",
+      "displayName": "Plugin Version",
+      "description": "The plugin's version."
+    },
+    "gameDir": {
+      "type": "parameter",
+      "datatype": "string",
+      "defaultValue": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\TEKKEN 8",
+      "displayName": "TEKKEN 8 Path",
+      "description": "The main game folder that Steam opens with Browse local files."
+    },
+    "gameDirPath": {
+      "type": "generated",
+      "generator": "regex",
+      "replaces": "GAME_DIR_PLACEHOLDER",
+      "parameters": {
+        "source": "gameDir",
+        "steps": [
+          {
+            "regex": "[\\\\/\"]+$",
+            "replacement": ""
+          },
+          {
+            "regex": "&",
+            "replacement": "&amp;"
+          },
+          {
+            "regex": "<",
+            "replacement": "&lt;"
+          }
+        ]
+      }
+    },
+    "pluginAuthorXml": {
+      "type": "generated",
+      "generator": "regex",
+      "replaces": "AUTHOR_PLACEHOLDER",
+      "parameters": {
+        "source": "pluginAuthor",
+        "steps": [
+          {
+            "regex": "&",
+            "replacement": "&amp;"
+          },
+          {
+            "regex": "<",
+            "replacement": "&lt;"
+          }
+        ]
+      }
+    },
+    "punchlineXml": {
+      "type": "generated",
+      "generator": "regex",
+      "replaces": "PUNCHLINE_PLACEHOLDER",
+      "parameters": {
+        "source": "punchline",
+        "steps": [
+          {
+            "regex": "&",
+            "replacement": "&amp;"
+          },
+          {
+            "regex": "<",
+            "replacement": "&lt;"
+          }
+        ]
+      }
+    },
+    "pluginDescriptionXml": {
+      "type": "generated",
+      "generator": "regex",
+      "replaces": "DESCRIPTION_PLACEHOLDER",
+      "parameters": {
+        "source": "pluginDescription",
+        "steps": [
+          {
+            "regex": "&",
+            "replacement": "&amp;"
+          },
+          {
+            "regex": "<",
+            "replacement": "&lt;"
+          }
+        ]
+      }
+    },
+    "hasGameDir": {
+      "type": "computed",
+      "value": "(gameDir != \"\")"
+    },
+    "pluginNamespace": {
+      "type": "generated",
+      "generator": "regex",
+      "replaces": "PluginNamespaceName",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "[^A-Za-z0-9_.]",
+            "replacement": "_"
+          },
+          {
+            "regex": "^([0-9])",
+            "replacement": "_$1"
+          }
+        ]
+      }
+    },
+    "pluginClass": {
+      "type": "generated",
+      "generator": "regex",
+      "replaces": "PluginClassName",
+      "fileRename": "PluginClassName",
+      "parameters": {
+        "source": "name",
+        "steps": [
+          {
+            "regex": "[^A-Za-z0-9_]",
+            "replacement": ""
+          },
+          {
+            "regex": "^([0-9])",
+            "replacement": "_$1"
+          },
+          {
+            "regex": "(?<![Pp]lugin)$",
+            "replacement": "Plugin"
+          },
+          {
+            "regex": "^HemispherePlugin$",
+            "replacement": "HemispherePluginPlugin"
+          }
+        ]
+      }
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "rename": {
+            "gitignore": ".gitignore"
+          }
+        }
+      ]
+    }
+  ]
+}
