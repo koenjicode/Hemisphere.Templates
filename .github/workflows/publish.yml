@@ -1,0 +1,85 @@
+# Publishes Hemisphere.Templates to nuget.org when a version tag is pushed:
+#   git tag v0.1.0-beta.1
+#   git push origin v0.1.0-beta.1
+# The package gets the tag's version. Started by hand (Actions > Publish > Run workflow), it only builds the package.
+#
+# New plugins use the Hemisphere.Plugin.Sdk version in HemisphereSdkVersion (Hemisphere.Templates.csproj), so publish that
+# version from the Hemisphere repo first.
+#
+# nuget.org lets this workflow in through its Trusted Publishing policy, which names this file. NUGET_USER is a secret with
+# the nuget.org profile name.
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write # for NuGet/login
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Get the versions
+        id: version
+        shell: pwsh
+        run: |
+          $project = [xml](Get-Content Hemisphere.Templates.csproj -Raw)
+          $version = $project.SelectSingleNode('//Version').InnerText
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tag = $env:GITHUB_REF_NAME.Substring(1)
+            if ($tag -ne $version -and -not $tag.StartsWith("$version-")) {
+              throw "The tag is for $tag, but Hemisphere.Templates.csproj has version $version."
+            }
+            $version = $tag
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "sdk=$($project.SelectSingleNode('//HemisphereSdkVersion').InnerText)" >> $env:GITHUB_OUTPUT
+
+      - name: Check that the SDK is on nuget.org
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          SDK: ${{ steps.version.outputs.sdk }}
+        run: |
+          $index = Invoke-RestMethod https://api.nuget.org/v3-flatcontainer/hemisphere.plugin.sdk/index.json -SkipHttpErrorCheck
+          if ($index.versions -notcontains $env:SDK) {
+            throw "Hemisphere.Plugin.Sdk $env:SDK is not on nuget.org, so new plugins would not build. Publish it first, or change HemisphereSdkVersion."
+          }
+
+      - name: Pack
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: dotnet pack Hemisphere.Templates.csproj -c Release "-p:Version=$env:VERSION" -o packages
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: packages/*.nupkg
+          if-no-files-found: error
+
+      - name: Log in to nuget.org
+        if: github.ref_type == 'tag'
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Publish
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push packages/*.nupkg --api-key $env:NUGET_API_KEY --source https://api.nuget.org/v3/index.json
