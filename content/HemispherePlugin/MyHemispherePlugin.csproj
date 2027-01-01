@@ -3,7 +3,7 @@
   <!-- Hemisphere.Plugin.Sdk sets up the rest: net10.0 x64, loadable as a plugin, and Hemisphere.API and PolarisStructs to
        compile against (the game's copies are used at run time). -->
   <PropertyGroup>
-    <!-- These shown on the Hemisphere Plugins page. You can provide an icon by adding a icon.png in your plugin folder. -->
+    <!-- These are shown on the Hemisphere Plugins page. You can provide an icon by adding an icon.png in your plugin folder. -->
     <!-- You can change them here at any time. Build again to see the change in the game. -->
     <Name>MyHemispherePlugin</Name>
     <Author>AUTHOR_PLACEHOLDER</Author>

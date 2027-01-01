@@ -44,6 +44,6 @@ All of them can be changed later in the plugin's project file.
 Building can be done directly in your IDE, or with `dotnet build` in the command line. 
 
 Building copies the plugin into your game directory.
-It can also be done whilst the game is running as long as **Hot Reloading** is enabled in your **Hemisphere Plugins** settings.
+It can also be done whilst the game is running as long as **Hot Reloading** is enabled in **Hemisphere Settings**, under Developer Settings.
 
 ##### Hemisphere is not affiliated with Bandai Namco.
