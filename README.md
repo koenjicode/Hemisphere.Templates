@@ -11,13 +11,15 @@ You need the .NET 10 SDK, and the game with Hemisphere installed to run a plugin
 dotnet new install Hemisphere.Templates
 ```
 
-## Make a plugin from an IDE (Recommended)
+## Make a plugin 
 
-In Rider or Visual Studio, restart the IDE, make a new solution and pick **Hemisphere Plugin Template**.
+### From an IDE (Recommended)
 
-## Make a plugin from CLI
+If you're using an IDE that supports templates like Rider or Visual Studio, make a new solution and pick **Hemisphere Plugin Template**.
 
-Alternatively, you can build a plugin from command line using the following command:
+### From CLI
+
+Alternatively, you can build a plugin using the following command:
 
 ```powershell
 dotnet new hemisphere-plugin -n MyPlugin --game-dir "C:\Program Files (x86)\Steam\steamapps\common\TEKKEN 8"
@@ -39,7 +41,9 @@ All of them can be changed later in the plugin's project file.
 
 ## Building
 
-Building can be done directly in your IDE, or with dotnet build. Building copies the plugin into your game directory.
-It can also be done whilst the game is running, reloading your plugin automatically.
+Building can be done directly in your IDE, or with `dotnet build` in the command line. 
 
-Hemisphere is not affiliated with Bandai Namco.
+Building copies the plugin into your game directory.
+It can also be done whilst the game is running as long as **Hot Reloading** is enabled in your **Hemisphere Plugins** settings.
+
+##### Hemisphere is not affiliated with Bandai Namco.
