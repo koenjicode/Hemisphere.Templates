@@ -18,8 +18,8 @@
     <PackageTags>hemisphere;tekken8;plugin;dotnet-new;templates</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/koenjicode/Hemisphere.Template</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/koenjicode/Hemisphere.Template</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/koenjicode/Hemisphere.Templates</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/koenjicode/Hemisphere.Templates</RepositoryUrl>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

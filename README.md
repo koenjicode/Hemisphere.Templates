@@ -1,6 +1,6 @@
-# Hemisphere Plugin Template
+# Hemisphere Templates
 
-A `dotnet new` template for [Hemisphere](https://github.com/koenjicode/Hemisphere) plugins. Hemisphere is a plugin
+`dotnet new` templates for [Hemisphere](https://github.com/koenjicode/Hemisphere) plugins. Hemisphere is a plugin
 framework for TEKKEN 8, and its plugins are written in C#.
 
 You need the .NET 10 SDK, and the game with Hemisphere installed to run a plugin.
