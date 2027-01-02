@@ -8,7 +8,7 @@ You need the .NET 10 SDK, and the game with Hemisphere installed to run a plugin
 ## Install
 
 ```powershell
-dotnet new install Hemisphere.Templates
+dotnet new install Hemisphere.Templates@0.1.0-beta.1
 ```
 
 ## Make a plugin 
